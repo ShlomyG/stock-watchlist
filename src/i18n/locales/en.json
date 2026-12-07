@@ -1,0 +1,59 @@
+{
+  "app": {
+    "title": "Watchlist",
+    "symbolCount_one": "{{count}} symbol",
+    "symbolCount_other": "{{count}} symbols"
+  },
+  "connection": {
+    "idle": "Idle",
+    "connecting": "Connecting…",
+    "live": "Live",
+    "reconnecting": "Reconnecting…",
+    "offline": "Offline",
+    "demo": "Demo data",
+    "demoHint": "No API key configured. Prices are simulated.",
+    "offlineHint": "Live updates are paused. Prices refresh every minute."
+  },
+  "market": {
+    "regular": "Market open",
+    "pre-market": "Pre-market",
+    "post-market": "After hours",
+    "closed": "Market closed",
+    "closedHint": "Showing the latest available prices. Live updates resume when the market opens."
+  },
+  "updated": {
+    "never": "Loading prices…",
+    "justNow": "Updated just now",
+    "secondsAgo": "Updated {{count}}s ago",
+    "minutesAgo": "Updated {{count}}m ago"
+  },
+  "search": {
+    "placeholder": "Add a symbol, e.g. NVDA or Netflix",
+    "label": "Search symbols to add",
+    "searching": "Searching…",
+    "noResults": "No matches for “{{query}}”",
+    "added": "In list",
+    "add": "Add"
+  },
+  "watchlist": {
+    "label": "Watchlist",
+    "emptyTitle": "Your watchlist is empty",
+    "emptyDescription": "Search above to add a stock or ETF.",
+    "remove": "Remove {{symbol}}",
+    "removed": "{{symbol}} removed",
+    "added": "{{symbol}} added",
+    "undo": "Undo"
+  },
+  "quote": {
+    "price": "Last price",
+    "change": "Change",
+    "retry": "Retry",
+    "loading": "Loading {{symbol}}"
+  },
+  "errors": {
+    "NOT_FOUND": "No price data",
+    "RATE_LIMIT": "Too many requests, retrying soon",
+    "NETWORK": "Network error",
+    "UNKNOWN": "Couldn't load data"
+  }
+}

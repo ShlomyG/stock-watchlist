@@ -1,0 +1,10 @@
+.root {
+  padding-top: calc(env(safe-area-inset-top) + var(--mantine-spacing-md));
+  padding-bottom: calc(env(safe-area-inset-bottom) + 96px); /* room for the undo toast */
+  padding-left: calc(env(safe-area-inset-left) + var(--mantine-spacing-md));
+  padding-right: calc(env(safe-area-inset-right) + var(--mantine-spacing-md));
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    padding-top: calc(env(safe-area-inset-top) + var(--mantine-spacing-xl));
+  }
+}

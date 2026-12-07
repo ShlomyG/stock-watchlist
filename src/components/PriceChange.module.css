@@ -1,0 +1,19 @@
+/* Mobile-first: amount next to the pill (one compact line). Stacked under it from sm. */
+.root {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+}
+
+.pill {
+  min-width: 84px;
+  font-variant-numeric: tabular-nums;
+}

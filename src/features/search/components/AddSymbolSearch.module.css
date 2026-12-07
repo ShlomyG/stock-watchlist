@@ -1,0 +1,5 @@
+/* Subtle highlight for the keyboard-selected option, so the dimmed name stays readable. */
+.option[data-combobox-selected] {
+  background-color: var(--mantine-color-default-hover);
+  color: inherit;
+}

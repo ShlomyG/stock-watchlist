@@ -1,0 +1,60 @@
+.row {
+  list-style: none;
+}
+
+.identity {
+  flex: 1;
+  min-width: 72px; /* never let the price column squeeze the ticker */
+}
+
+/* Mobile-first: price stacked above the change. Side by side from the sm breakpoint. */
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--mantine-spacing-md);
+  }
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: var(--mantine-radius-sm);
+  transition: background-color 600ms ease;
+
+  &[data-flash='up'] {
+    background-color: var(--mantine-color-teal-light);
+  }
+
+  &[data-flash='down'] {
+    background-color: var(--mantine-color-red-light);
+  }
+}
+
+/* Touch: the remove button is always visible (44px target).
+   Mouse: it appears on row hover or keyboard focus, keeping the list calm. */
+.remove {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .remove {
+    min-width: 32px;
+    min-height: 32px;
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .row:hover .remove,
+  .remove:focus-visible {
+    opacity: 1;
+  }
+}
