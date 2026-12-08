@@ -1,5 +1,7 @@
 import { env } from '../../config/env';
+import { formatCompanyName } from '../../utils/format';
 import { getUsMarketStatusByClock } from './marketHours';
+import { rankSearchResults } from './searchRanking';
 import {
   MarketDataError,
   type MarketDataProvider,
@@ -60,10 +62,11 @@ export const finnhubProvider: MarketDataProvider = {
 
   async search(query) {
     const data = await get<FinnhubSearch>('/search', { q: query, exchange: 'US' });
-    return data.result
+    const results = data.result
       .filter((r) => SEARCHABLE_TYPES.has(r.type) && !r.symbol.includes('.'))
-      .slice(0, MAX_SEARCH_RESULTS)
-      .map<SymbolInfo>((r) => ({ symbol: r.symbol, name: r.description }));
+      .map<SymbolInfo>((r) => ({ symbol: r.symbol, name: formatCompanyName(r.description) }));
+    // Rank before trimming, so a close match further down the provider's list still makes the cut.
+    return rankSearchResults(results, query).slice(0, MAX_SEARCH_RESULTS);
   },
 
   async getMarketStatus(): Promise<MarketStatus> {

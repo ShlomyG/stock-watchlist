@@ -50,3 +50,22 @@ export function getTrend(change: number): Trend {
   if (change < 0) return 'down';
   return 'flat';
 }
+
+/** Abbreviations that stay upper case when a company name is reformatted. */
+const KEEP_UPPER = new Set(['ETF', 'ADR', 'PLC', 'NV', 'NY', 'SA', 'AG', 'SE', 'LP', 'II', 'III', 'US', 'USA', 'SPDR', 'REIT']);
+
+/**
+ * Finnhub returns some names in all caps ("ALPHABET INC-CL A") and others in normal case ("Apple Inc.").
+ * All-caps names become title case ("Alphabet Inc-Cl A") so the list reads consistently.
+ */
+export function formatCompanyName(name: string): string {
+  if (name !== name.toUpperCase()) return name; // already mixed case: keep as is
+  return name
+    .toLowerCase()
+    .replace(/[a-z0-9&'.]+/g, (word) =>
+      // Abbreviations, and tickers-like words such as "S&P", "AT&T" or "3M", stay upper case.
+      KEEP_UPPER.has(word.toUpperCase()) || /[&\d]/.test(word)
+        ? word.toUpperCase()
+        : word[0].toUpperCase() + word.slice(1),
+    );
+}
