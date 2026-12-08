@@ -1,0 +1,28 @@
+/* Mobile-first: brand on top, status badges underneath.
+   From sm: one row, brand left and status right. */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  padding-bottom: var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.title {
+  font-size: rem(24px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.status {
+  @media (min-width: $mantine-breakpoint-sm) {
+    display: flex;
+    justify-content: flex-end;
+  }
+}

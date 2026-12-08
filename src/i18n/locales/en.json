@@ -1,8 +1,8 @@
 {
   "app": {
-    "title": "Watchlist",
-    "symbolCount_one": "{{count}} symbol",
-    "symbolCount_other": "{{count}} symbols"
+    "title": "Stock Watchlist",
+    "subtitle_one": "US stocks · {{count}} symbol",
+    "subtitle_other": "US stocks · {{count}} symbols"
   },
   "connection": {
     "idle": "Idle",

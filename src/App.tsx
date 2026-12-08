@@ -1,6 +1,7 @@
-import { Stack, Text, Title } from '@mantine/core';
+import { Stack } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from './app/hooks';
+import { AppHeader } from './components/AppHeader';
 import { AppLayout } from './components/AppLayout';
 import { LiveStatus } from './features/quotes/components/LiveStatus';
 import { AddSymbolSearch } from './features/search/components/AddSymbolSearch';
@@ -16,15 +17,7 @@ export default function App() {
   return (
     <AppLayout>
       <Stack gap="lg">
-        <Stack gap={6} component="header">
-          <Title order={1} size="h2">
-            {t('app.title')}
-          </Title>
-          <Text size="sm" c="dimmed">
-            {t('app.symbolCount', { count })}
-          </Text>
-          <LiveStatus />
-        </Stack>
+        <AppHeader subtitle={t('app.subtitle', { count })} status={<LiveStatus />} />
 
         <AddSymbolSearch />
 
