@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/0f04e14a-e556-4b33-98df-75a2e9e5f7e1
+
 # Stock Watchlist
 
 Track live stock prices in the browser and on Android, from a single React codebase.
