@@ -29,3 +29,6 @@ dist-ssr
 
 # Capacitor
 android/app/build
+
+# Local Claude Code settings
+.claude/
