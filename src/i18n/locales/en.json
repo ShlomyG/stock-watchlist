@@ -11,8 +11,10 @@
     "reconnecting": "Reconnecting…",
     "offline": "Offline",
     "demo": "Demo data",
-    "demoHint": "No API key configured. Prices are simulated.",
-    "offlineHint": "Live updates are paused. Prices refresh every minute."
+    "demoHint": "Prices are simulated, not live market data.",
+    "offlineHint": "Live updates are paused. Prices refresh every minute.",
+    "useDemo": "Switch to demo data",
+    "useLive": "Back to live data"
   },
   "market": {
     "regular": "Market open",

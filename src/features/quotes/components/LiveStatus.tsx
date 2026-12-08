@@ -1,8 +1,8 @@
-import { Badge, Group, Text, Tooltip } from '@mantine/core';
+import { Badge, Button, Group, Text, Tooltip } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { useAppSelector } from '../../../app/hooks';
 import { MARKET_STATUS_REFETCH_MS } from '../../../config/constants';
-import { env } from '../../../config/env';
+import { env, reloadWithDemo } from '../../../config/env';
 import type { ConnectionStatus } from '../../../services/marketData';
 import { useNow } from '../hooks/useNow';
 import { selectConnectionStatus, selectLastUpdatedAt } from '../liveSlice';
@@ -39,6 +39,17 @@ export function LiveStatus() {
           {connectionLabel}
         </Badge>
       </Tooltip>
+
+      {!env.isDemo && connection === 'offline' && (
+        <Button size="compact-xs" variant="light" color="violet" onClick={() => reloadWithDemo(true)}>
+          {t('connection.useDemo')}
+        </Button>
+      )}
+      {env.demoRequested && (
+        <Button size="compact-xs" variant="subtle" color="gray" onClick={() => reloadWithDemo(false)}>
+          {t('connection.useLive')}
+        </Button>
+      )}
 
       {market && (
         <Tooltip
