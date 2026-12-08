@@ -1,5 +1,38 @@
-.row {
+.item {
   list-style: none;
+  position: relative;
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden; /* clip the row while it slides out */
+}
+
+.row {
+  position: relative;
+  touch-action: pan-y; /* browser keeps vertical scroll; horizontal drags drive the swipe */
+  transition: transform 180ms ease;
+
+  &[data-dragging] {
+    transition: none; /* follow the finger exactly */
+  }
+}
+
+/* Red "Remove" strip revealed behind the row while swiping left. */
+.swipeAction {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mantine-spacing-xs);
+  padding-inline-end: var(--mantine-spacing-lg);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--mantine-color-red-light);
+  color: var(--mantine-color-red-light-color);
+  font-weight: 600;
+
+  &[data-armed] {
+    background-color: var(--mantine-color-red-filled);
+    color: var(--mantine-color-white);
+  }
 }
 
 .identity {
@@ -53,7 +86,7 @@
     transition: opacity 120ms ease;
   }
 
-  .row:hover .remove,
+  .item:hover .remove,
   .remove:focus-visible {
     opacity: 1;
   }

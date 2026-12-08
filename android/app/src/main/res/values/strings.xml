@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stock Watchlist</string>
+    <string name="title_activity_main">Stock Watchlist</string>
+    <string name="package_name">com.example.stockwatchlist</string>
+    <string name="custom_url_scheme">com.example.stockwatchlist</string>
+</resources>

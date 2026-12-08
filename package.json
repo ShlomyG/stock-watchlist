@@ -12,6 +12,7 @@
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
+    "@capacitor/status-bar": "^7.0.6",
     "@mantine/core": "^9.9.0",
     "@mantine/hooks": "^9.9.0",
     "@mantine/notifications": "^9.9.0",
@@ -20,7 +21,8 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-i18next": "^18.0.3",
-    "react-redux": "^9.3.1"
+    "react-redux": "^9.3.1",
+    "react-swipeable": "^7.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.11",

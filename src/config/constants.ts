@@ -19,6 +19,12 @@ export const SEARCH_MIN_CHARS = 1;
 /** Symbol search results rarely change, so repeated searches are served from the cache. */
 export const SEARCH_CACHE_KEEP_SECONDS = 5 * 60;
 export const UNDO_TIMEOUT_MS = 5_000;
+/** Pause before the single retry of a request that failed on the network. */
+export const NETWORK_RETRY_DELAY_MS = 1_500;
+/** Share of the row width a swipe must pass to remove it. */
+export const SWIPE_REMOVE_THRESHOLD = 0.4;
+/** Slide-out animation before a swiped row is removed. */
+export const SWIPE_OUT_MS = 180;
 /** Keep a removed symbol's quote briefly so Undo restores it instantly. */
 export const QUOTE_CACHE_KEEP_SECONDS = 10;
 

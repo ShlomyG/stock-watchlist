@@ -6,10 +6,12 @@ import { LiveStatus } from './features/quotes/components/LiveStatus';
 import { AddSymbolSearch } from './features/search/components/AddSymbolSearch';
 import { WatchlistView } from './features/watchlist/components/WatchlistView';
 import { selectWatchlist } from './features/watchlist/selectors';
+import { useNativeStatusBar } from './hooks/useNativeStatusBar';
 
 export default function App() {
   const { t } = useTranslation();
   const count = useAppSelector(selectWatchlist).length;
+  useNativeStatusBar();
 
   return (
     <AppLayout>

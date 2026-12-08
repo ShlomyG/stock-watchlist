@@ -42,7 +42,8 @@
     "remove": "Remove {{symbol}}",
     "removed": "{{symbol}} removed",
     "added": "{{symbol}} added",
-    "undo": "Undo"
+    "undo": "Undo",
+    "swipeRemove": "Remove"
   },
   "quote": {
     "price": "Last price",
